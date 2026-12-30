@@ -1,0 +1,4 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>가계부</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="agent-chat.css"></head>
+<body><div class="app"><header><h1>가계부</h1><select id="cat"><option value="">모든 분류</option></select><strong id="sum"></strong><button type="button" id="chat-toggle" aria-expanded="true">AI 채팅</button></header>
+<main><form id="add"><input name="date" type="date" required><input name="title" placeholder="내용" required><input name="category" placeholder="분류" required><input name="amount" type="number" placeholder="금액" required><button>추가</button></form>
+<table><thead><tr><th></th><th>날짜</th><th>내용</th><th>분류</th><th>금액</th><th></th></tr></thead><tbody id="rows"></tbody></table></main></div><div id="panel"></div><script type="module" src="app.js"></script></body></html>

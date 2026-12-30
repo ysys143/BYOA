@@ -1,0 +1,20 @@
+.cwf
+.omc
+.omo
+.local
+.venv
+.env
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+.idea/
+.vscode/
+dist/
+build/
+*.egg-info/
+
+# 다른 제품의 화면 캡처는 재배포하지 않는다. 출처는 examples/kanban/design/references/README.md에 있다.
+examples/kanban/design/references/*.png
+examples/kanban/design/references/*.jpg

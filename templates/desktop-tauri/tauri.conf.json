@@ -1,0 +1,17 @@
+{
+  "productName": "앱 이름",
+  "version": "0.1.0",
+  "identifier": "com.example.app",
+  "build": {
+    "frontendDist": "../dist/web",
+    "devUrl": "http://127.0.0.1:18740",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": { "windows": [], "security": { "csp": null } },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "resources": { "../dist/server": "server", "../dist/web": "web" }
+  }
+}

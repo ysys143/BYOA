@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "id": "ruff-scripts",
+      "run": ["ruff", "check", "{files}"],
+      "paths": ["scripts/*.py"],
+      "on": ["edit", "commit"]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# 스킬과 함께 배포되거나 검사에 쓰는 스크립트만 본다.
+include = ["scripts/*.py"]
+# check.py는 스킬을 설치한 PC의 python3로 돈다. macOS 기본 python3가 3.9라서 그보다 새로운 문법을 막는다.
+target-version = "py39"
+# 규칙과 이유를 한 줄에 적은 표가 있어서 기본값 88보다 길게 둔다.
+line-length = 150
+
+[lint]
+select = [
+  "E", "W", "F", "I", "UP", "B", "SIM", "RUF", # 기본
+  "ANN",     # 함수의 인자와 반환값을 드러낸다
+  "PTH",     # 경로는 pathlib로만 다룬다
+  "PLW1510", # subprocess.run의 실패를 확인할지 반드시 적는다
+]

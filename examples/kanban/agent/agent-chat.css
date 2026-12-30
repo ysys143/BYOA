@@ -1,0 +1,167 @@
+/* 채팅 패널. 모든 규칙이 .agent-chat 안에 있어 앱의 화면을 바꾸지 않는다.
+   색은 앱의 토큰에 연결한다. 예: --ac-accent: var(--앱의-강조색)
+   light-dark()는 앱의 color-scheme을 따른다. 라이트만 있는 앱에서는 라이트로 남는다. */
+.agent-chat {
+  --ac-font-mono: ui-monospace, monospace;
+  --ac-bg-panel: light-dark(#FFFFFF, #1A1D21);
+  --ac-bg-control: light-dark(#E7EAED, #2A2E34);
+  --ac-bg-raised: light-dark(#FFFFFF, #40464F);
+  --ac-bg-input: light-dark(#FFFFFF, #212429);
+  --ac-border: light-dark(#D9DDE2, #31363D);
+  --ac-border-strong: light-dark(#B9C0C8, #4A515B);
+  --ac-text-primary: light-dark(#171A1E, #ECEEF1);
+  --ac-text-secondary: light-dark(#4D555F, #B0B7C0);
+  --ac-text-tertiary: light-dark(#5C6570, #8E97A2);
+  --ac-accent: light-dark(#1D5FD1, #6EA2FF);
+  --ac-accent-soft: light-dark(#EDF3FE, #1D2A42);
+  --ac-on-accent: light-dark(#FFFFFF, #0E1A30);
+  --ac-changed: light-dark(#94500B, #EDAE68);
+  --ac-changed-soft: light-dark(#FBF0E2, #372A1B);
+  --ac-ok: light-dark(#1E7A4C, #5FC393);
+  --ac-danger: light-dark(#BF2338, #FF8791);
+  --ac-danger-soft: light-dark(#FDEEEF, #3A2024);
+  --ac-danger-fill: light-dark(#BF2338, #C9354A);
+  --ac-on-danger: #FFFFFF;
+  --ac-stop-fill: light-dark(#171A1E, #ECEEF1);
+  --ac-on-stop: light-dark(#FFFFFF, #171A1E);
+  --ac-worker-claude: light-dark(#C26A15, #EDAE68);
+  --ac-worker-codex: light-dark(#21795C, #5FC5A0);
+  --ac-worker-agy: light-dark(#6E4FC4, #AE97F5);
+  --ac-bg-canvas: light-dark(#FBFCFD, #121417);
+  --ac-bg-tile: light-dark(#FFFFFF, #25292F);
+  --ac-tile-border: light-dark(#DFE3E8, #343A42);
+  --ac-tile-shadow: light-dark(#171A1E12, #00000033);
+
+  color: var(--ac-text-primary);
+  font-size: 14px;
+  line-height: 1.45;
+
+  /* 앱의 header, form, input 같은 태그 규칙이 패널에 들어오지 않게 되돌린다. 아이콘의 선 속성은 지키려고 svg는 뺀다. */
+  :where(*:not(svg, svg *)) { all: revert; box-sizing: border-box; }
+  :where(p, ul, ol, h2) { margin: 0; padding: 0; list-style: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 8px; border: 1px solid transparent; border-radius: 6px; background: none; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+  button:hover:not(:disabled) { background: var(--ac-bg-control); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  :focus-visible { outline: 2px solid var(--ac-accent); outline-offset: 1px; }
+  input, select, textarea { border: 1px solid var(--ac-border-strong); border-radius: 6px; background: var(--ac-bg-input); padding: 4px 8px; }
+  [hidden] { display: none !important; }
+  .mono { font-family: var(--ac-font-mono); font-size: 12px; font-weight: 500; }
+  .icon-button { width: 30px; height: 30px; padding: 0; flex: none; }
+  .outlined { border-color: var(--ac-border-strong); background: var(--ac-bg-tile); }
+  .primary { background: var(--ac-accent); color: var(--ac-on-accent); }
+  .primary:hover:not(:disabled) { background: var(--ac-accent); filter: brightness(1.08); }
+  .stop { background: var(--ac-stop-fill); color: var(--ac-on-stop); }
+  .stop:hover:not(:disabled) { background: var(--ac-stop-fill); }
+  .danger-fill { background: var(--ac-danger-fill); color: var(--ac-on-danger); }
+  .danger-fill:hover:not(:disabled) { background: var(--ac-danger-fill); filter: brightness(1.08); }
+  .danger-text { color: var(--ac-danger); }
+  .badge { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 9px; background: var(--ac-accent); color: var(--ac-on-accent); font-size: 11px; font-weight: 700; }
+  & { display: flex; flex-direction: column; width: 380px; flex: none; min-height: 0; border-left: 1px solid var(--ac-border); background: var(--ac-bg-panel); }
+  > header { display: flex; align-items: center; justify-content: space-between; height: 52px; flex: none; padding: 0 10px 0 16px; border-bottom: 1px solid var(--ac-border); }
+  .workers { display: flex; gap: 2px; padding: 2px; border-radius: 7px; background: var(--ac-bg-control); }
+  .workers button { height: 26px; padding: 0 11px; border-radius: 5px; font-size: 13px; color: var(--ac-text-secondary); }
+  .workers button[aria-pressed="true"] { background: var(--ac-bg-raised); border-color: var(--ac-border-strong); color: var(--ac-text-primary); font-weight: 600; }
+  .workers i { width: 8px; height: 8px; border-radius: 2px; }
+  .log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+  .log > * { flex: none; }
+  .empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; color: var(--ac-text-secondary); }
+  .empty button { border-color: var(--ac-border); }
+  .user { align-self: flex-end; max-width: 92%; padding: 9px 13px; border-radius: 10px 10px 3px 10px; background: var(--ac-bg-control); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .user small { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; font-size: 12px; color: var(--ac-text-secondary); }
+  .assistant { overflow-wrap: anywhere; }
+  .toolrun { font-size: 13px; color: var(--ac-text-secondary); }
+  .toolrun summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; }
+  .toolrun summary::-webkit-details-marker { display: none; }
+  .toolrun summary time { margin-left: auto; font-size: 12px; color: var(--ac-text-tertiary); }
+  .toolrun[open] summary svg { transform: rotate(90deg); }
+  .toolrun ul { padding: 6px 0 0 20px; }
+  .toolrun li.failed { color: var(--ac-danger); }
+  .receipt { border: 1px solid var(--ac-border); border-radius: 8px; }
+  .receipt header, .receipt li { display: flex; align-items: center; gap: 10px; padding: 0 8px 0 12px; min-height: 34px; font-size: 13px; }
+  .receipt header { justify-content: space-between; color: var(--ac-changed); font-weight: 600; min-height: 42px; }
+  .receipt li .what { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .receipt li .mono { color: var(--ac-text-secondary); }
+  .receipt button { height: 26px; font-size: 12px; font-weight: 600; color: var(--ac-text-primary); }
+  .approval { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--ac-border); border-radius: 8px; }
+  .approval.pending { border-color: var(--ac-danger); }
+  .approval strong { display: flex; align-items: center; gap: 7px; }
+  .approval.pending strong svg { color: var(--ac-danger); }
+  .approval li, .approval small { font-size: 13px; color: var(--ac-text-secondary); }
+  .approval .actions { display: flex; gap: 8px; }
+  .approval .actions button { flex: 1; height: 32px; font-weight: 600; }
+  .notice, .working { font-size: 13px; color: var(--ac-text-tertiary); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .composer { flex: none; margin: 0 12px 12px; border: 1px solid var(--ac-border-strong); border-radius: 9px; background: var(--ac-bg-input); }
+  .composer:focus-within { border-color: var(--ac-accent); }
+  .picked { padding: 6px 6px 6px 12px; border-bottom: 1px solid var(--ac-border); font-size: 13px; max-height: 140px; overflow-y: auto; }
+  .picked header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--ac-text-secondary); }
+  .picked header button { height: 24px; font-weight: 400; }
+  .picked li { display: flex; align-items: center; gap: 8px; min-height: 26px; }
+  .picked li .title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .picked li button { min-width: 24px; height: 24px; padding: 0 4px; }
+  .composer textarea { display: block; width: 100%; resize: none; border: 0; background: none; padding: 10px 12px; }
+  .composer textarea:focus-visible { outline: none; }
+  .composer-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 8px 6px; }
+  .composer-bar select { border: 0; background: none; max-width: 220px; font-size: 13px; }
+  .composer-bar button[type="submit"], .composer-bar .stop { height: 30px; padding: 0 12px; font-weight: 600; }
+  .log { overscroll-behavior: contain; }
+  .assistant small { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--ac-text-secondary); }
+  .assistant small i { width: 8px; height: 8px; border-radius: 2px; }
+  .log > .user:not(:first-child), .log > .notice { margin-top: 12px; }
+  .log > .notice { padding-top: 12px; border-top: 1px solid var(--ac-border); font-size: 12px; }
+  .id-chip { padding: 0 6px; border-radius: 4px; background: var(--ac-bg-canvas); color: var(--ac-text-primary); }
+  .assistant p, .assistant ul { margin: 0; white-space: pre-wrap; }
+  .assistant p + p, .assistant p + ul, .assistant ul + p, .assistant ul + ul { margin-top: 8px; }
+  .assistant ul { display: flex; flex-direction: column; gap: 4px; list-style: disc; padding-left: 18px; }
+  .assistant li::marker { color: var(--ac-text-tertiary); }
+  .assistant code { font-family: var(--ac-font-mono); font-size: 12px; padding: 0 4px; border-radius: 4px; background: var(--ac-bg-control); }
+  .receipt li { border-top: 1px solid var(--ac-border); min-height: 38px; }
+  .receipt li button { background: none; }
+  .receipt li button:hover:not(:disabled) { background: var(--ac-bg-control); }
+  .receipt header button { background: var(--ac-bg-control); }
+  .receipt li .change { font-size: 13px; }
+  .approval header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .approval header small { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .approval ul { padding-left: 22px; }
+  .composer-bar .primary:disabled { background: var(--ac-bg-control); color: var(--ac-text-tertiary); opacity: 1; }
+  .link { flex: none; padding: 6px 16px; border-bottom: 1px solid var(--ac-border); font-size: 12px; color: var(--ac-changed); background: var(--ac-changed-soft); }
+  .link.online { color: var(--ac-text-secondary); background: none; }
+  .log[hidden] { display: none; }
+  .accounts { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .accounts-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 12px; }
+  .accounts-body > header { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 12px; font-size: 12px; color: var(--ac-text-tertiary); font-variant-numeric: tabular-nums; }
+  .accounts h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ac-text-primary); }
+  .accounts-body > ul { display: grid; gap: 8px; }
+  .accounts-body > ul > li { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--ac-tile-border); border-radius: 10px; background: var(--ac-bg-tile); box-shadow: 0 1px 2px var(--ac-tile-shadow); }
+  .accounts-body > ul > li.signingIn { border-color: var(--ac-accent); }
+  .accounts li > header, .accounts strong, .accounts .state, .accounts .identity, .accounts .row, .accounts .waiting, .accounts .confirm { display: flex; align-items: center; gap: 8px; }
+  .accounts li > header, .accounts .identity, .accounts .waiting { justify-content: space-between; }
+  .accounts strong i { width: 9px; height: 9px; border-radius: 2px; }
+  .accounts .state { gap: 5px; font-size: 12px; font-weight: 500; color: var(--ac-text-tertiary); }
+  .accounts .signedIn .state { color: var(--ac-ok); }
+  .accounts .signingIn .state { color: var(--ac-accent); }
+  .accounts .identity > div { min-width: 0; overflow-wrap: anywhere; }
+  .accounts .identity p { font-weight: 500; }
+  .accounts small, .accounts .hint-text, .accounts .waiting { font-size: 12px; color: var(--ac-text-tertiary); }
+  .accounts small .mono { margin-left: 4px; padding: 1px 6px; border-radius: 4px; background: var(--ac-bg-control); color: var(--ac-text-primary); }
+  .accounts .confirm { flex-wrap: wrap; justify-content: flex-end; padding: 8px; border-radius: 8px; background: var(--ac-danger-soft); }
+  .accounts .confirm p { flex: 1 1 100%; font-size: 12px; color: var(--ac-danger); }
+  .accounts button.wide { width: 100%; height: 34px; font-weight: 600; }
+  .accounts ol { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .accounts ol li { text-wrap: pretty; position: relative; display: grid; gap: 8px; padding-left: 28px; counter-increment: step; }
+  .accounts ol li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--ac-accent-soft); color: var(--ac-accent); font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; }
+  .accounts .row > a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 32px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+  .accounts .row input { flex: 1; min-width: 0; height: 32px; }
+  .accounts .row button { height: 32px; padding: 0 12px; }
+  .accounts .waiting { margin: 0 -14px -14px; padding: 8px 8px 8px 14px; border-top: 1px solid var(--ac-tile-border); }
+  .accounts .waiting button { font-weight: 600; color: var(--ac-text-primary); }
+  .accounts > footer { display: flex; gap: 10px; flex: none; padding: 14px 16px; border-top: 1px solid var(--ac-border); color: var(--ac-text-tertiary); font-size: 12px; }
+  .accounts > footer strong { display: block; margin-bottom: 4px; color: var(--ac-text-primary); }
+  .accounts > footer svg { flex: none; margin-top: 1px; }
+  > header > span { display: flex; flex: none; gap: 2px; }
+  /* 아이콘 대신 글자 버튼을 쓰는 머리글 */
+  > header > span button:not(.icon-button) { padding: 0 6px; font-size: 12px; }
+  > header { padding: 0 8px; }
+  > header .workers button { padding: 0 7px; }
+  .icon-button svg, .toolrun summary svg { flex: none; }
+}
